@@ -1,7 +1,7 @@
 REGLAS PARA LOS AGENTES
 
 ANTES DE EMPEZAR
-1. Lee README.txt, docs/JUEGO.txt y docs/FASES.txt.
+1. Lee README.md, docs/JUEGO.txt y docs/FASES.txt.
 2. Confirma el ID de la tarea (ej. F2-03). Sin ID, no se programa.
 3. Si algo dice POR DEFINIR, pregunta. No inventes.
 

@@ -1,4 +1,6 @@
-# Archivos temporales y de bloqueo de Roblox Studio
+# Archivos binarios, temporales y de bloqueo de Roblox Studio
+*.rbxl
+*.rbxlx
 *.rbxl.lock
 *.rbxlx.lock
 *.rbxm.lock
@@ -7,14 +9,16 @@
 *.bak
 auto-recovery/
 
-# Opcional: descomentar si en algún momento se guardan copias binarias locales
-# *.rbxl
-# *.rbxlx
+# Configuración local, credenciales y secretos
+mcp_config.json
+.env
+.env.local
+.env.*
+*.key
+*.pem
 
-# Sistema operativo y entorno local
+# Sistema operativo y editor local
 .DS_Store
 Thumbs.db
 desktop.ini
-.env
-.env.local
 .vscode/

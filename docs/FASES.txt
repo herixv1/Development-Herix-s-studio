@@ -5,85 +5,85 @@ FASES DEL PROYECTO - "Turno de Noche" (nombre provisional)
 FASE ACTUAL: 1
 
 ESTADOS
-  [ ] pendiente
-  [~] hecha por el agente, lista para que Heri la pruebe
-  [X] probada y aprobada por Heri
+  [ ] PENDIENTE
+  [~] EN REVISIÓN (hecha por el agente, lista para que Heri la pruebe)
+  [X] HECHO (probada y aprobada por Heri)
 
 REGLAS
 - El agente trabaja SOLO en la FASE ACTUAL. No avanza a la siguiente.
 - Al terminar, el agente marca sus tareas con [~], explica cómo probar y
   agrega una entrada al REGISTRO DE AVANCE (al final de este archivo).
 - Solo Heri marca [X] y cambia el número de FASE ACTUAL.
-- Detalles del juego en DOCUMENTACION.txt.
+- Detalles del juego en docs/JUEGO.txt.
 
 -----------------------------------------------------
 FASE 1 - Cine base y limpieza
 -----------------------------------------------------
-[~] 1.1 Mapa base: lobby con taquilla y dulcería, pasillo y 2 salas con
-        butacas (Parts simples, ordenadas en Workspace/Cine).
-[~] 1.2 Punto de aparición del jugador (el jugador es el limpiador).
-[~] 1.3 Basura generada en las salas (vasos, palomitas, papeles) sobre y
-        junto a las butacas.
-[~] 1.4 Mecánica de limpiar la basura, con barra de progreso por sala.
-[~] 1.5 Puntos/dinero por sala limpia.
-[~] 1.6 HUD básico: puntos y progreso de limpieza de la sala actual.
-[~] 1.7 ModuleScript Config con los valores ajustables.
+[~] F1-01 Mapa base: lobby con taquilla y dulcería, pasillo y 2 salas con
+          butacas (Parts simples, ordenadas en Workspace/Cine).
+[~] F1-02 Punto de aparición del jugador (el jugador es el limpiador).
+[~] F1-03 Basura generada en las salas (vasos, palomitas, papeles) sobre y
+          junto a las butacas.
+[~] F1-04 Mecánica de limpiar la basura, con barra de progreso por sala.
+[~] F1-05 Puntos/dinero por sala limpia.
+[~] F1-06 HUD básico: puntos y progreso de limpieza de la sala actual.
+[~] F1-07 ModuleScript Config con los valores ajustables.
 CRITERIO DE TERMINADO: puedo entrar a una sala sucia, limpiarla por
 completo y ver subir mis puntos, sin errores en Output.
 
 -----------------------------------------------------
 FASE 2 - Ciclo tarde/noche y funciones
 -----------------------------------------------------
-[ ] 2.1 Reloj del día (jornada configurable, ~10 min) visible en el HUD.
-[ ] 2.2 Iluminación: cálida de tarde, tenue de noche.
-[ ] 2.3 Funciones programadas por sala con horarios.
-[ ] 2.4 NPCs de público simples: llegan, se sientan, se van al terminar la
-        función y dejan basura.
-[ ] 2.5 Al terminar una función la sala queda marcada como "por limpiar".
+[ ] F2-01 Reloj del día (jornada configurable, ~10 min) visible en el HUD.
+[ ] F2-02 Iluminación: cálida de tarde, tenue de noche.
+[ ] F2-03 Funciones programadas por sala con horarios.
+[ ] F2-04 NPCs de público simples: llegan, se sientan, se van al terminar la
+          función y dejan basura.
+[ ] F2-05 Al terminar una función la sala queda marcada como "por limpiar".
 CRITERIO DE TERMINADO: veo pasar la tarde a la noche, el público entra y
 sale, y las salas se ensucian solas después de cada función.
 
 -----------------------------------------------------
 FASE 3 - Director de sustos y ambiente
 -----------------------------------------------------
-[ ] 3.1 ScareDirector en el servidor: probabilidad según la hora de la
-        noche y qué tan solo está el jugador.
-[ ] 3.2 Sustos: luces parpadeantes, ruidos lejanos, sombra al fondo de la
-        sala, butacas que se bajan solas, puertas que se cierran,
-        proyector que se enciende solo, susurros.
-[ ] 3.3 Cooldowns y límite de sustos para que no se saturen.
-[ ] 3.4 Sonidos con SoundId como variables fáciles de reemplazar.
+[ ] F3-01 ScareDirector en el servidor: probabilidad según la hora de la
+          noche y qué tan solo está el jugador.
+[ ] F3-02 Sustos: luces parpadeantes, ruidos lejanos, sombra al fondo de la
+          sala, butacas que se bajan solas, puertas que se cierran,
+          proyector que se enciende solo, susurros.
+[ ] F3-03 Cooldowns y límite de sustos para que no se saturen.
+[ ] F3-04 Sonidos con SoundId como variables fáciles de reemplazar.
 CRITERIO DE TERMINADO: de tarde casi no pasa nada y de noche los sustos
 suben de forma gradual, sin repetirse seguidos.
 
 -----------------------------------------------------
 FASE 4 - Eventos aleatorios
 -----------------------------------------------------
-[ ] 4.1 EventService con la lista de eventos en un ModuleScript.
-[ ] 4.2 Evento "Estreno de película famosa" (título ficticio): más
-        funciones y más gente.
-[ ] 4.3 Al menos un evento más (apagón, derrame o sala atascada).
-[ ] 4.4 Aviso del evento en el HUD.
+[ ] F4-01 EventService con la lista de eventos en un ModuleScript.
+[ ] F4-02 Evento "Estreno de película famosa" (título ficticio): más
+          funciones y más gente.
+[ ] F4-03 Al menos un evento más (apagón, derrame o sala atascada).
+[ ] F4-04 Aviso del evento en el HUD.
 CRITERIO DE TERMINADO: los eventos aparecen al azar, se notan en el
 juego y se pueden agregar nuevos editando solo la lista.
 
 -----------------------------------------------------
 FASE 5 - Roles y bots
 -----------------------------------------------------
-[ ] 5.1 Sistema de roles: cada puesto puede ser de un jugador o de un bot.
-[ ] 5.2 Bots para cajero, lector de boletos digitales y dulcería.
-[ ] 5.3 Taquilla y lector de boletos funcionales con NPCs clientes.
+[ ] F5-01 Sistema de roles: cada puesto puede ser de un jugador o de un bot.
+[ ] F5-02 Bots para cajero, lector de boletos digitales y dulcería.
+[ ] F5-03 Taquilla y lector de boletos funcionales con NPCs clientes.
 CRITERIO DE TERMINADO: en modo de un jugador los demás puestos funcionan
 solos con bots y yo solo limpio.
 
 -----------------------------------------------------
 FASE 6 - Multijugador (2 a 4 jugadores)
 -----------------------------------------------------
-[ ] 6.1 Elegir rol al entrar a la partida.
-[ ] 6.2 Los puestos sin jugador los cubre un bot; si un jugador sale, un
-        bot toma su puesto.
-[ ] 6.3 Puntos individuales y de equipo.
-[ ] 6.4 Pruebas con 2 a 4 jugadores en Studio.
+[ ] F6-01 Elegir rol al entrar a la partida.
+[ ] F6-02 Los puestos sin jugador los cubre un bot; si un jugador sale, un
+          bot toma su puesto.
+[ ] F6-03 Puntos individuales y de equipo.
+[ ] F6-04 Pruebas con 2 a 4 jugadores en Studio.
 CRITERIO DE TERMINADO: 2 a 4 jugadores pueden tomar roles distintos y la
 partida funciona sin errores.
 
