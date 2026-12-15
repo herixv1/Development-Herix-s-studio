@@ -1,0 +1,10 @@
+# CHANGELOG — Turno de Noche (Empleado del Cine)
+
+Al cerrar cada fase probada y aprobada por Heri, se documenta aquí la versión correspondiente y se crea un tag en Git (`v0.1`, `v0.2`, ...).
+
+## [Sin liberar - Fase 1]
+- Mapa base simétrico en `Workspace/Cine` con `Entrada`, `Dulceria`, `Banos` (`BanosHombres`/`BanosMujeres`), `Service` (reloj checador de turno), pasillos en 2 niveles, escaleras en U, 6 salas (`Sala1`–`Sala6`, 252 butacas) y 6 cabinas elevadas en `SalasDeProyeccion`.
+- Lógica autoritativa en servidor (`CleaningService`, `ProjectionService`) y configuración centralizada (`Config`).
+- HUD de cliente (`StarterGui/HUD` + `HUDController`) para puntos, objetivo de turno, progreso por sala y avisos.
+- Iluminación equilibrada en `Lighting` y luces de salas.
+- Estructura inicial del repositorio Git (`src/`, `docs/`, `AGENTS.md`, `INSTRUCCIONES AGENTE.txt`).

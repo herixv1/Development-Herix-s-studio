@@ -55,17 +55,17 @@ Este documento resume el estado real del Place en Roblox Studio para que cualqui
 
 ### `Lighting`
 - Efectos activos: `Sky`, `SunRays` (`SunRaysEffect`), `Atmosphere`, `Bloom` (`BloomEffect`), `DepthOfField` (`DepthOfFieldEffect`).
-- Según el registro de avance en `FASES.txt`, la iluminación global quedó equilibrada para evitar sobreexposición en pisos blancos (`Brightness=1.35`, `ExposureCompensation=-0.35`, `ClockTime=16.5`) junto con los valores `Config.BrilloLuzSalaNormal=0.45` y `Config.BrilloLuzSalaProyeccion=0.14`.
+- Según el registro de avance en `docs/FASES.txt`, la iluminación global quedó equilibrada para evitar sobreexposición en pisos blancos (`Brightness=1.35`, `ExposureCompensation=-0.35`, `ClockTime=16.5`) junto con los valores `Config.BrilloLuzSalaNormal=0.45` y `Config.BrilloLuzSalaProyeccion=0.14`.
 
 ## 4. Guía de sincronización entre 2 dispositivos
 
-1. **Git (documentación y scripts en `src/`):**
-   - Al empezar en cualquiera de los 2 dispositivos, ejecuta `git pull` para traer la última versión de `DOCUMENTACION.txt`, `FASES.txt`, `INSTRUCCIONES AGENTE.txt`, `docs/` y `src/`.
-   - Si modificas scripts en Studio, exporta/actualiza el archivo correspondiente en `src/` y registra los cambios en `FASES.txt` antes de hacer `git commit` y `git push`.
-2. **Roblox Studio / Cloud (mapa 3D, `Workspace/Cine`, `StarterGui/HUD`, `Lighting`):**
-   - El Place vive en Roblox Cloud (`placeId: 79594669490127`).
-   - Si ambos dispositivos van a abrir el proyecto al mismo tiempo, activa **Team Create** en Studio para compartir cambios del mapa y UI sin pisarse.
-   - Si no usas Team Create en vivo, guarda y cierra la sesión de Studio en un dispositivo antes de abrirla en el otro.
-   - Respeta la regla de `INSTRUCCIONES AGENTE.txt`: evitar que dos agentes o sesiones modifiquen los mismos objetos de Studio simultáneamente.
-3. **Respaldo `.rbxl` local (opcional):**
-   - Los archivos `.rbxl` son binarios y no se fusionan en Git. Se recomienda mantener la escena 3D en Roblox Cloud / Team Create y usar Git para documentación, planes y código Luau en `src/`.
+1. **GitHub (documentación y copia de scripts en `src/`):**
+   - Sigue las reglas de `docs/FLUJO_GITHUB.txt` e `INSTRUCCIONES AGENTE.txt`: `main` solo recibe contenido revisado mediante Pull Request.
+   - Al empezar en cualquiera de los 2 dispositivos, actualiza `main` (`git pull`) y crea una rama para la tarea (`docs/...`, `feat/...`, `fix/...`). Nunca hagas commit ni push directo a `main`.
+   - Para sincronizar código de Studio al repo usa Script Sync (`clic derecho en la carpeta > Sync to... > src/`) a cargo de la persona asignada; recuerda no poner atributos ni tags a los scripts porque Script Sync los ignora y no editar `src/` desde la web de GitHub.
+   - Actualiza el estado de la tarea (`EN REVISIÓN`) y el registro en `docs/FASES.txt`, agrega archivos uno por uno (`git add <archivo>`) y usa commits con formato `tipo(ID): descripción`.
+2. **Roblox Studio con Team Create (mapa 3D, `Workspace/Cine`, `StarterGui/HUD`, `Lighting`, sonidos):**
+   - El Place vive en Roblox Cloud (`placeId: 79594669490127`) y se comparte mediante **Team Create** (Script Sync no sube modelos ni partes).
+   - Respeta la regla de `INSTRUCCIONES AGENTE.txt`: evita que dos agentes o sesiones modifiquen los mismos objetos de Studio simultáneamente y pide confirmación antes de borrar o reemplazar algo existente.
+3. **Archivos binarios y credenciales prohibidos en Git:**
+   - Nunca subas archivos `.rbxl`/`.rbxlx`, `mcp_config.json` ni claves al repositorio (están bloqueados en `.gitignore`).
