@@ -1,0 +1,98 @@
+=====================================================
+TURNO DE NOCHE (nombre provisional) - DOCUMENTACION DEL JUEGO
+=====================================================
+
+1. RESUMEN
+-----------------------------------------------------
+Simulador de trabajo con terror ambiental suave para Roblox. El jugador
+es el empleado nuevo de un cine y debe limpiar las salas despues de cada
+funcion. De tarde el cine esta lleno y la rutina es tranquila; conforme
+avanza la noche el cine se vacia y empiezan los sustos.
+
+2. TONO DE TERROR
+-----------------------------------------------------
+- Ambiental. NO hay entidad que persiga al jugador. Nada grafico ni gore.
+- Sustos sueltos: luces que parpadean, ruidos lejanos, sombras al fondo
+  de la sala, butacas que se bajan solas, puertas que se cierran,
+  proyector que se enciende solo, susurros.
+- Un "director de sustos" en el servidor decide cuando ocurre cada uno:
+  mas probables conforme avanza la noche y mientras mas solo este el
+  jugador. Con tiempos de enfriamiento para que no se saturen.
+- Contenido apto para Roblox y sus normas de comunidad.
+
+3. BUCLE PRINCIPAL
+-----------------------------------------------------
+Terminan las funciones -> limpiar la sala (basura, palomitas, vasos,
+butacas) -> ganar puntos/dinero por sala limpia y a tiempo -> aguantar
+el ambiente de la noche hasta el final del turno.
+
+4. CICLO DEL DIA
+-----------------------------------------------------
+- Tarde: cine con gente (NPCs), funciones programadas, luz calida,
+  ambiente normal.
+- Noche: cine casi vacio, luz tenue, aumentan los sustos.
+- Reloj visible en el HUD.
+- La duracion de la jornada es un valor configurable (inicial: ~10
+  minutos reales).
+
+5. EVENTOS ALEATORIOS
+-----------------------------------------------------
+Se implementan como una lista extensible en un ModuleScript.
+- Estreno de pelicula famosa: mas funciones y mas gente, por lo tanto
+  mas salas que limpiar. Usar titulos de peliculas FICTICIOS (nada de
+  peliculas ni marcas reales).
+- Ideas para despues: apagon, derrame, sala atascada.
+
+6. MODOS DE JUEGO Y ROLES
+-----------------------------------------------------
+1) Un jugador (se hace primero): el jugador limpia; los demas puestos
+   los hacen bots.
+2) De 2 a 4 jugadores (despues): cada jugador toma un rol. Los puestos
+   sin jugador los cubre un bot.
+
+Roles: limpiador, cajero, lector de boletos digitales, dulceria.
+
+Arquitectura: cada puesto es un "rol" que puede ser controlado por un
+jugador o por un bot. Disenar asi desde el inicio para no rehacer todo
+despues.
+
+7. ARQUITECTURA TECNICA (estructura sugerida)
+-----------------------------------------------------
+Crear solo lo que haga falta en cada fase.
+
+  Workspace/Cine/              mapa: Lobby, Salas (Sala1, Sala2...), Pasillo
+  ServerScriptService/
+    Main (Script)              arranca los servicios
+    Services/                  ModuleScripts: GameLoop, CleaningService,
+                               ScareDirector, EventService, RoleService,
+                               NpcService
+  ReplicatedStorage/
+    Config (ModuleScript)      todos los valores ajustables
+    Events (ModuleScript)      lista de eventos aleatorios
+    Remotes (Folder)           RemoteEvents / RemoteFunctions
+  StarterGui/HUD               reloj, puntos, progreso de limpieza
+  StarterPlayerScripts/        scripts de cliente (interfaz, efectos locales)
+
+8. REGLAS TECNICAS
+-----------------------------------------------------
+- La logica importante va en el servidor; el cliente solo maneja
+  interfaz e input.
+- Todo lo que llegue por RemoteEvents se valida en el servidor.
+- Valores ajustables solo en el ModuleScript Config (nada "magico"
+  dentro de otros scripts).
+- Mapa con Parts y formas simples por ahora; luego se cambian por
+  modelos. Nombres ordenados, agrupados en carpetas/Models.
+- Los SoundId son variables faciles de reemplazar (los IDs los pone
+  Heri).
+- Codigo comentado y con nombres claros.
+- No borrar ni modificar lo que ya exista sin avisar.
+
+9. VALORES CONFIGURABLES (nombres sugeridos)
+-----------------------------------------------------
+- DuracionJornadaSegundos (inicial 600)
+- NumeroDeSalas (inicial 2)
+- BasuraPorSala
+- PuntosPorSalaLimpia
+- CooldownSustoMin / CooldownSustoMax
+- ProbabilidadBaseSusto y cuanto sube por hora de la noche
+- ProbabilidadDeEvento y duracion de cada evento

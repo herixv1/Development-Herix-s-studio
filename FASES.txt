@@ -1,0 +1,108 @@
+=====================================================
+FASES DEL PROYECTO - "Turno de Noche" (nombre provisional)
+=====================================================
+
+FASE ACTUAL: 1
+
+ESTADOS
+  [ ] pendiente
+  [~] hecha por el agente, lista para que Heri la pruebe
+  [X] probada y aprobada por Heri
+
+REGLAS
+- El agente trabaja SOLO en la FASE ACTUAL. No avanza a la siguiente.
+- Al terminar, el agente marca sus tareas con [~], explica cómo probar y
+  agrega una entrada al REGISTRO DE AVANCE (al final de este archivo).
+- Solo Heri marca [X] y cambia el número de FASE ACTUAL.
+- Detalles del juego en DOCUMENTACION.txt.
+
+-----------------------------------------------------
+FASE 1 - Cine base y limpieza
+-----------------------------------------------------
+[~] 1.1 Mapa base: lobby con taquilla y dulcería, pasillo y 2 salas con
+        butacas (Parts simples, ordenadas en Workspace/Cine).
+[~] 1.2 Punto de aparición del jugador (el jugador es el limpiador).
+[~] 1.3 Basura generada en las salas (vasos, palomitas, papeles) sobre y
+        junto a las butacas.
+[~] 1.4 Mecánica de limpiar la basura, con barra de progreso por sala.
+[~] 1.5 Puntos/dinero por sala limpia.
+[~] 1.6 HUD básico: puntos y progreso de limpieza de la sala actual.
+[~] 1.7 ModuleScript Config con los valores ajustables.
+CRITERIO DE TERMINADO: puedo entrar a una sala sucia, limpiarla por
+completo y ver subir mis puntos, sin errores en Output.
+
+-----------------------------------------------------
+FASE 2 - Ciclo tarde/noche y funciones
+-----------------------------------------------------
+[ ] 2.1 Reloj del día (jornada configurable, ~10 min) visible en el HUD.
+[ ] 2.2 Iluminación: cálida de tarde, tenue de noche.
+[ ] 2.3 Funciones programadas por sala con horarios.
+[ ] 2.4 NPCs de público simples: llegan, se sientan, se van al terminar la
+        función y dejan basura.
+[ ] 2.5 Al terminar una función la sala queda marcada como "por limpiar".
+CRITERIO DE TERMINADO: veo pasar la tarde a la noche, el público entra y
+sale, y las salas se ensucian solas después de cada función.
+
+-----------------------------------------------------
+FASE 3 - Director de sustos y ambiente
+-----------------------------------------------------
+[ ] 3.1 ScareDirector en el servidor: probabilidad según la hora de la
+        noche y qué tan solo está el jugador.
+[ ] 3.2 Sustos: luces parpadeantes, ruidos lejanos, sombra al fondo de la
+        sala, butacas que se bajan solas, puertas que se cierran,
+        proyector que se enciende solo, susurros.
+[ ] 3.3 Cooldowns y límite de sustos para que no se saturen.
+[ ] 3.4 Sonidos con SoundId como variables fáciles de reemplazar.
+CRITERIO DE TERMINADO: de tarde casi no pasa nada y de noche los sustos
+suben de forma gradual, sin repetirse seguidos.
+
+-----------------------------------------------------
+FASE 4 - Eventos aleatorios
+-----------------------------------------------------
+[ ] 4.1 EventService con la lista de eventos en un ModuleScript.
+[ ] 4.2 Evento "Estreno de película famosa" (título ficticio): más
+        funciones y más gente.
+[ ] 4.3 Al menos un evento más (apagón, derrame o sala atascada).
+[ ] 4.4 Aviso del evento en el HUD.
+CRITERIO DE TERMINADO: los eventos aparecen al azar, se notan en el
+juego y se pueden agregar nuevos editando solo la lista.
+
+-----------------------------------------------------
+FASE 5 - Roles y bots
+-----------------------------------------------------
+[ ] 5.1 Sistema de roles: cada puesto puede ser de un jugador o de un bot.
+[ ] 5.2 Bots para cajero, lector de boletos digitales y dulcería.
+[ ] 5.3 Taquilla y lector de boletos funcionales con NPCs clientes.
+CRITERIO DE TERMINADO: en modo de un jugador los demás puestos funcionan
+solos con bots y yo solo limpio.
+
+-----------------------------------------------------
+FASE 6 - Multijugador (2 a 4 jugadores)
+-----------------------------------------------------
+[ ] 6.1 Elegir rol al entrar a la partida.
+[ ] 6.2 Los puestos sin jugador los cubre un bot; si un jugador sale, un
+        bot toma su puesto.
+[ ] 6.3 Puntos individuales y de equipo.
+[ ] 6.4 Pruebas con 2 a 4 jugadores en Studio.
+CRITERIO DE TERMINADO: 2 a 4 jugadores pueden tomar roles distintos y la
+partida funciona sin errores.
+
+-----------------------------------------------------
+IDEAS PARA DESPUÉS (no hacer hasta que Heri lo pida)
+-----------------------------------------------------
+- Menú principal, modelos finales, audio definitivo, guardado de progreso.
+
+=====================================================
+REGISTRO DE AVANCE (el agente agrega una entrada al terminar cada bloque)
+=====================================================
+Formato: FECHA - Fase X - qué se hizo - qué falta - errores conocidos
+
+2026-12-14 - Fase 1 - Cine redisenado segun plano en Workspace/Cine: Entrada proporcionada con Taquilla y SpawnLocation, Dulceria central, cuarto Service con RelojChecador para tomar turno, Banos, PasilloOeste/PasilloEste en PB, PasilloSuperior en 2o piso conectado por EscaleraOeste y EscaleraEste en U, y 6 salas activas (Sala1 a Sala6, 4 grandes y 2 chicas) con butacas en gradas escalonadas y escalera lateral hacia salidas altas. CleaningService y HUD/HUDController actualizados (turno requerido en Service, 60 basuras en total, puntos y progreso por sala). Probado en Play en Place3: toma de turno en Service, deteccion de ZonaSala en PB y 2o piso, Sala1 limpia al 100% con +100 puntos y 0 errores en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-14 - Fase 1 (ajustes) - Puerta de Banos movida a la pared Este de Entrada (cerrado acceso desde pasillo), salas giradas para acercar las entradas PB de Sala1-6 a Dulceria (con salidas altas del 2o piso realineadas en PasilloSuperior), paredes cambiadas a materiales mate (Concrete en pasillos/lobby/2o piso y Fabric en salas) con iluminacion equilibrada. Verificado visualmente en Edit y probado en Play (6 salas con 10 basuras c/u, turno en Service y limpieza en Sala5) con 0 errores en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (estructura y proyeccion) - Eliminados ghosteos/Z-fighting asignando dueno unico por pared y recortando esquinas y losas; Entrada subida a doble altura (Y=24.5) con barandales en PasarelaOeste, PasilloBajadaEste y accesos de escaleras; Sala2 volteada y 6 salas reconstruidas con doble escalera lateral y ultima fila pegada a la pared trasera; creada SalaDeProyeccion central en 2o piso con 6 proyectores funcionales y ProjectionService en servidor (pantalla, titulo ficticio, haz de luz y atenuacion de luces). Verificado en Edit y Play en Place3 con 0 errores en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (colisiones en 0, colores, proyectores realistas y filas) - Corregidos muros divisores flotantes de escaleras (ahora solidos hasta el piso Y=1); eliminados los 351 solapes estructurales (auditoria AABB verificada con 0 solapes sobre 466 partes en Workspace/Cine); cambiados todos los pisos a blanco (Concrete) y paredes a azul oscuro; construidos proyectores de cine realistas con carretes 35mm, lente, botones y mesa de latas en las 6 cabinas; agregadas filas marcadas en el suelo, postes con cinta y tableros de menu en Entrada y Dulceria. Verificado visualmente en Edit y probado en Play (Dar Play en Cabina_Sala1 y Cabina_Sala6, turno en Service, limpieza en Sala3) con 0 errores de scripts en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (cabinas elevadas, salas negro/azul y filas ampliadas) - Silenciado aviso WaitForChild("HUD") en HUDController; elevado techo del 2o piso a Y=28.5 y elevadas las 6 cabinas a Y=17.0 con 4 escalones de acceso y proyectores retrasados (~1 stud detras del vidrio sin traspasar); ventanas de proyeccion elevadas a Y=20..23 sobre la ultima fila; pisos y paredes de salas cambiados a negro y asientos a azul oscuro como la entrada; filas de Entrada y Dulceria ampliadas (lineas mas largas y anchas, postes con CanCollide=false). Auditoria AABB con 0 solapes sobre 483 partes y recorrido en Play sin errores ni warnings en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (mapa ampliado 100% simetrico Opcion B, banos H/M y filas largas) - Reconstruido Workspace/Cine con diseno 100% simetrico respecto a X=0 (320x114 studs, techo plano continuo sin muesca norte, 6 salas grandes negro/azul repartidas 3 Oeste y 3 Este con 240 butacas y doble escalera lateral, 6 cabinas elevadas a Y=17.0 con carretes 35mm verticales, escaleras U y pasarelas simetricas en Entrada); Banos ampliados y separados por genero (BanosHombres y BanosMujeres con accesos directos e iluminados desde Entrada, tabiques, inodoros, mingitorios, lavabos y espejos); filas zig-zag mucho mas largas en Entrada y Dulceria (CanCollide=false) y Config.NombresSalas actualizado. Auditoria AABB verificada con 0 solapes sobre 1,876 partes y recorrido en Play con 60 basuras, 6 cabinas y 0 errores/warnings en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (paredes exteriores azul / interiores de salas negro) - Divididos los 80 muros perimetrales de Sala1..Sala6 que colindan con pasillos, exterior, Dulceria, Service, Banos y cabinas en dos mitades de 0.5 studs (exterior azul oscuro Concrete e interior de sala negro Fabric) y sellada la franja Y=12..13 en pared norte de Dulceria. Verificado visualmente en pasillos, cabinas, interior de salas y fachada norte, con 0 solapes AABB sobre 1,953 partes - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (gradas y filas de butacas uniformes) - Reconstruidas las gradas, escaleras laterales y butacas en las 6 salas (6 filas de 6.5 studs en Sala1/2/4/5 y 7 filas de 7.25 studs en Sala3/6, total 252 butacas) eliminando por completo el espacio vacio entre la penultima y ultima fila pegada a la pared trasera, manteniendo alineacion limpia con escaleras laterales y puertas del 2o piso. Verificado con 0 solapes AABB sobre 2,015 partes, inspeccion visual en Sala1/Sala3 y Playtest con 60 basuras y 0 errores en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
+2026-12-15 - Fase 1 (iluminacion equilibrada) - Ajustada iluminacion global en Lighting (Brightness=1.35, ExposureCompensation=-0.35, ClockTime=16.5, EnvironmentDiffuse/Specular reducidos y Bloom suavizado), equilibrados los 58 PointLights y LuzPantalla de Workspace/Cine, y actualizados Config.BrilloLuzSalaNormal=0.45 y BrilloLuzSalaProyeccion=0.14 para eliminar la sobreexposicion en pisos blancos. Verificado visualmente en Entrada, Pasillos, Dulceria, Banos y Sala1, y comprobado en Play sin errores ni warnings en Output - Pendiente prueba y aprobacion de Heri para marcar [X] y pasar a Fase 2 - Ninguno
