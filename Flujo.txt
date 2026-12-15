@@ -1,0 +1,33 @@
+FLUJO DE TRABAJO EN GITHUB
+
+QUÉ VIVE DÓNDE
+- GitHub: documentación y copia de los scripts (src/).
+- Roblox con Team Create: mapa, modelos, sonidos y el juego en vivo.
+
+RAMAS
+- main: solo contenido revisado.
+- docs/F1-rutina-limpieza
+- feat/F2-03-recoger-basura
+- fix/temporizador
+
+COMMITS: tipo(ID): descripción
+- docs(F1-03): agrega rutina de limpieza
+- feat(F2-03): permite recoger basura
+- fix(F2-05): corrige reinicio del temporizador
+
+PASOS PARA CADA CAMBIO
+1. El agente actualiza main y crea la rama.
+2. El agente hace el cambio y actualiza su estado en docs/FASES.txt.
+3. El agente hace el commit.
+4. Tú revisas el commit y haces push (o se lo pides al agente).
+5. Abre un Pull Request.
+6. El otro desarrollador revisa y hace el merge.
+
+SCRIPTS
+- En Studio: clic derecho en la carpeta > Sync to... > src/
+- Una sola persona sincroniza y sube src/ (POR ASIGNAR).
+- src/ no se edita desde la web de GitHub.
+- Script Sync no sube modelos ni partes.
+
+VERSIONES
+Al cerrar una fase: anota en CHANGELOG.txt y crea un tag (v0.1, v0.2...).

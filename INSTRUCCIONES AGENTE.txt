@@ -1,60 +1,39 @@
-=====================================================
-INSTRUCCIONES PARA LOS AGENTES
-=====================================================
+REGLAS PARA LOS AGENTES
 
-Proyecto: juego de Roblox "Turno de Noche" (nombre provisional).
-Se trabaja en Roblox Studio a traves del servidor MCP Roblox_Studio.
+ANTES DE EMPEZAR
+1. Lee README.txt, docs/JUEGO.txt y docs/FASES.txt.
+2. Confirma el ID de la tarea (ej. F2-03). Sin ID, no se programa.
+3. Si algo dice POR DEFINIR, pregunta. No inventes.
 
-AL EMPEZAR CADA CONVERSACION
------------------------------------------------------
-1. Lee DOCUMENTACION.txt (que es el juego y como se estructura).
-2. Lee FASES.txt y trabaja SOLO en la fase marcada como FASE ACTUAL.
-3. Lee el REGISTRO DE AVANCE al final de FASES.txt para saber que ya se
-   hizo.
-4. Revisa el Workspace de Studio antes de modificar nada.
+ORQUESTADOR
+- Divide la tarea en pasos pequeños y los asigna al ejecutor.
+- Verifica el resultado contra el criterio de salida de la fase.
+- No adelanta tareas de fases futuras.
 
-REPARTO DE ROLES (ORCHESTRATOR)
------------------------------------------------------
-- Planificador: explora el proyecto, escribe un plan corto, lo presenta
-  y revisa el resultado al terminar cada bloque de trabajo.
-- Ejecutor: crea y edita scripts y objetos en Studio siguiendo el plan,
-  sin agregar cosas fuera de el.
-- Si algo es ambiguo o no cabe en la fase actual, pregunta a Heri en
-  lugar de decidir por tu cuenta.
+EJECUTOR
+- Hace una tarea a la vez y solo toca lo que esa tarea necesita.
+- Pide confirmación antes de borrar o reemplazar algo existente.
 
-FORMA DE TRABAJO
------------------------------------------------------
-- Primero un plan corto y espera el OK de Heri antes de ejecutar.
-- Un solo agente trabajando sobre Studio a la vez (para no pisar
-  cambios).
-- Cambios pequenos y verificables. Despues de cada bloque revisa errores
-  en Output cuando tengas la herramienta para hacerlo.
-- No borres ni modifiques lo que ya exista sin avisar.
-- No avances a la siguiente fase.
+CÓDIGO LUAU
+- La lógica del juego vive en el servidor, pensada para 1 a 4 jugadores.
+- El cliente muestra la interfaz y envía peticiones; el servidor las valida.
+- Usa ModuleScripts pequeños, uno por sistema.
+- No pongas atributos ni tags a los scripts (Script Sync los ignora).
 
-AL TERMINAR UNA FASE
------------------------------------------------------
-1. Marca las tareas hechas con [~] en FASES.txt.
-2. Dime que creaste, donde esta y como probarlo en Studio (Play / Play
-   Solo).
-3. Agrega una entrada al REGISTRO DE AVANCE con: fecha, que se hizo, que
-   falta y errores conocidos.
-4. NO marques [X] ni cambies la FASE ACTUAL: eso lo hace Heri despues de
-   probar.
+AL TERMINAR
+- Prueba en modo Play y revisa la ventana Output.
+- Reporta qué scripts cambiaron y cómo probarlos.
+- Marca la tarea EN REVISIÓN en docs/FASES.txt, nunca HECHO.
 
-REGLAS TECNICAS
------------------------------------------------------
-- Logica importante en el servidor; el cliente solo interfaz e input.
-- Valida en el servidor todo lo que llegue por RemoteEvents.
-- Valores ajustables unicamente en el ModuleScript Config.
-- Mapa con Parts simples, ordenado en carpetas/Models.
-- Sonidos: deja las propiedades SoundId como variables faciles de
-  reemplazar.
-- Codigo comentado y con nombres claros.
-- Peliculas y marcas ficticias; contenido apto para Roblox.
-
-PROMPT DE ARRANQUE (pegar al iniciar cada fase)
------------------------------------------------------
-Lee INSTRUCCIONES_AGENTE.txt, DOCUMENTACION.txt y FASES.txt en la
-carpeta del proyecto. Trabaja solo en la FASE ACTUAL. Primero dame un
-plan corto y espera mi OK antes de ejecutar.
+GIT Y COMMITS (los hace el orquestador)
+- Antes de empezar: revisa git status. Si hay cambios ajenos a la tarea,
+  avisa y no los incluyas.
+- Actualiza main (git pull) y crea la rama de la tarea
+  (ej. feat/F2-03-recoger-basura). Nunca hagas commit en main.
+- Haz el commit solo después de verificar el resultado.
+- Formato: tipo(ID): descripción (ver docs/FLUJO_GITHUB.txt).
+- Agrega archivo por archivo, solo los de la tarea. No uses "git add .".
+- src/ solo lo sube el agente de quien sincroniza con Script Sync.
+- Nunca subas claves, mcp_config.json ni archivos .rbxl.
+- Haz push solo cuando te lo pidan. Nunca push a main, merge ni --force.
+- Al final reporta la rama y el mensaje del commit.
