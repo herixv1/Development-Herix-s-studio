@@ -12,6 +12,9 @@ avanza la noche el cine se vacia y empiezan los sustos.
 2. TONO DE TERROR
 -----------------------------------------------------
 - Ambiental. NO hay entidad que persiga al jugador. Nada grafico ni gore.
+- Sala 4 permanece siempre con las luces apagadas y es la sala donde
+  aparecera la entidad en la Fase 3 (comportamiento exacto por definir
+  con Heri al llegar a Fase 3).
 - Sustos sueltos: luces que parpadean, ruidos lejanos, sombras al fondo
   de la sala, butacas que se bajan solas, puertas que se cierran,
   proyector que se enciende solo, susurros.
