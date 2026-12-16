@@ -25,9 +25,10 @@ avanza la noche el cine se vacia y empiezan los sustos.
 
 3. BUCLE PRINCIPAL
 -----------------------------------------------------
-Terminan las funciones -> limpiar la sala (basura, palomitas, vasos,
-butacas) -> ganar puntos/dinero por sala limpia y a tiempo -> aguantar
-el ambiente de la noche hasta el final del turno.
+Terminan las funciones -> abrir salidas altas de la sala para que salga el
+publico (las puertas de entrada PB se abren solas al entrar bots/jugadores) ->
+limpiar la sala (basura, palomitas, vasos, butacas) -> ganar puntos/dinero
+por sala limpia y a tiempo -> aguantar el ambiente de la noche hasta el final del turno.
 
 4. CICLO DEL DIA
 -----------------------------------------------------
