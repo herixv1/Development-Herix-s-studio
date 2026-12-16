@@ -4,14 +4,57 @@ TURNO DE NOCHE (nombre provisional) - DOCUMENTACION DEL JUEGO
 
 1. RESUMEN
 -----------------------------------------------------
-Simulador de trabajo con terror ambiental suave para Roblox. El jugador
-es el empleado nuevo de un cine y debe limpiar las salas despues de cada
-funcion. De tarde el cine esta lleno y la rutina es tranquila; conforme
-avanza la noche el cine se vacia y empiezan los sustos.
+Survival de trabajos con terror ambiental suave para Roblox. Desde un
+lobby lleno de puertas, el jugador (solo o con amigos) entra a un trabajo,
+sobrevive un turno cumpliendo tareas y vuelve a cobrar. El primer trabajo
+es un cine ("Turno de Noche"); despues se adaptaran otros.
 
-2. TONO DE TERROR
+PRIORIDAD ACTUAL: un jugable del turno en el cine (Fase 1). El lobby, la
+intro y el resto de la historia se construyen despues.
+
+2. HISTORIA
+-----------------------------------------------------
+La intro se ve una sola vez y se puede omitir.
+1) El avatar del jugador pide trabajo en una tienda normal y lo rechazan.
+2) Sigue caminando, triste, y voltea a un callejon de Corea. Ve a un hombre
+   de traje entrar a una "oficina" con un letrero cuadrado que sale de la
+   pared y dice en coreano "Agencia Tarántula".
+3) Al hombre se le cae su identificacion. El jugador la recoge y entra a
+   entregarla. El nombre esta rasgado: solo se lee "hyeok-joon".
+4) Es una oficina pequena, con el hombre sentado. Se presenta como el
+   señor T y el jugador se presenta con su username.
+5) El señor T pregunta si busca empleo. El jugador dice que si y recibe una
+   oferta de paga muy alta. Pregunta por que: por el riesgo del trabajo.
+   Es solo un turno.
+6) El jugador acepta. "Cruza la puerta y al terminar el turno regresa por tu
+   paga". La puerta detras del señor T lleva al lobby.
+
+Personajes:
+- Señor T: el empleador. Manda al jugador a los trabajos y le paga.
+- Yin-joo: vende suministros en un puesto improvisado del lobby. Al llegar:
+  "Oh, eres el nuevo. Espero que dures más que el anterior. Me presento,
+  soy Yin-joo. Si tienes algo de dinero, puedo venderte lo que quieras."
+
+3. LOBBY
+-----------------------------------------------------
+- Un espacio completamente blanco con muchas puertas. Cada puerta es un
+  trabajo y una es por la que llega el jugador desde la oficina.
+- Puesto de Yin-joo. Articulos y precios: POR DEFINIR.
+- La puerta del cine lleva a un sublobby: un cuartito con un recuadro para
+  elegir numero de jugadores y dificultad. Niveles de dificultad y que
+  cambia en cada uno: POR DEFINIR.
+- Los demas trabajos: POR DEFINIR.
+
+4. TONO DE TERROR
 -----------------------------------------------------
 - Ambiental. NO hay entidad que persiga al jugador. Nada grafico ni gore.
+- Sala 4 permanece siempre con las luces apagadas y es la sala donde
+  aparecera la entidad en la Fase 3 (comportamiento exacto por definir
+  con Heri al llegar a Fase 3).
+- Es un survival: hay que sobrevivir el turno. Como se pierde: POR DEFINIR.
+- Personajes del cine: el de los ojos (POR DEFINIR su comportamiento y si
+  es la entidad de Sala 4) y el cinefilo, que hace preguntas de cine
+  (preguntas y penalizacion POR DEFINIR).
 - Sustos sueltos: luces que parpadean, ruidos lejanos, sombras al fondo
   de la sala, butacas que se bajan solas, puertas que se cierran,
   proyector que se enciende solo, susurros.
@@ -20,13 +63,20 @@ avanza la noche el cine se vacia y empiezan los sustos.
   jugador. Con tiempos de enfriamiento para que no se saturen.
 - Contenido apto para Roblox y sus normas de comunidad.
 
-3. BUCLE PRINCIPAL
+5. BUCLE PRINCIPAL
 -----------------------------------------------------
-Terminan las funciones -> limpiar la sala (basura, palomitas, vasos,
-butacas) -> ganar puntos/dinero por sala limpia y a tiempo -> aguantar
-el ambiente de la noche hasta el final del turno.
+Lobby -> puerta del cine -> sublobby -> turno -> regresar por la puerta ->
+cobrar con el señor T en la oficina -> lobby (jugar otra vez o comprar).
 
-4. CICLO DEL DIA
+Dentro del trabajo todo se maneja por tareas. En el cine:
+- Checar entrada en el reloj checador (cuarto Service).
+- Al terminar las funciones, abrir las salidas altas para que salga el
+  publico (las puertas de entrada PB se abren solas).
+- Limpiar las salas (basura, palomitas, vasos, butacas) y ganar
+  puntos/dinero por sala limpia y a tiempo.
+- Aguantar el ambiente de la noche y checar salida al terminar.
+
+6. CICLO DEL DIA
 -----------------------------------------------------
 - Tarde: cine con gente (NPCs), funciones programadas, luz calida,
   ambiente normal.
@@ -35,7 +85,7 @@ el ambiente de la noche hasta el final del turno.
 - La duracion de la jornada es un valor configurable (inicial: ~10
   minutos reales).
 
-5. EVENTOS ALEATORIOS
+7. EVENTOS ALEATORIOS
 -----------------------------------------------------
 Se implementan como una lista extensible en un ModuleScript.
 - Estreno de pelicula famosa: mas funciones y mas gente, por lo tanto
@@ -43,24 +93,25 @@ Se implementan como una lista extensible en un ModuleScript.
   peliculas ni marcas reales).
 - Ideas para despues: apagon, derrame, sala atascada.
 
-6. MODOS DE JUEGO Y ROLES
+8. MODOS DE JUEGO Y ROLES
 -----------------------------------------------------
-1) Un jugador (se hace primero): el jugador limpia; los demas puestos
-   los hacen bots.
-2) De 2 a 4 jugadores (despues): cada jugador toma un rol. Los puestos
-   sin jugador los cubre un bot.
+El jugador entra solo o con amigos (1 a 4) y lo elige en el sublobby.
+Primero se hace el modo de un jugador.
 
-Roles: limpiador, cajero, lector de boletos digitales, dulceria.
+POR DEFINIR: si los roles y bots se conservan, ahora que dentro del trabajo
+todo se maneja por tareas.
+
+Roles (idea anterior): limpiador, cajero, lector de boletos digitales, dulceria.
 
 Arquitectura: cada puesto es un "rol" que puede ser controlado por un
 jugador o por un bot. Disenar asi desde el inicio para no rehacer todo
 despues.
 
-7. ARQUITECTURA TECNICA (estructura sugerida)
+9. ARQUITECTURA TECNICA (estructura sugerida)
 -----------------------------------------------------
 Crear solo lo que haga falta en cada fase.
 
-  Workspace/Cine/              mapa: Lobby, Salas (Sala1, Sala2...), Pasillo
+  Workspace/Cine/              mapa: Entrada, Salas (Sala1, Sala2...), Pasillo
   ServerScriptService/
     Main (Script)              arranca los servicios
     Services/                  ModuleScripts: GameLoop, CleaningService,
@@ -73,7 +124,10 @@ Crear solo lo que haga falta en cada fase.
   StarterGui/HUD               reloj, puntos, progreso de limpieza
   StarterPlayerScripts/        scripts de cliente (interfaz, efectos locales)
 
-8. REGLAS TECNICAS
+Lobby, oficina e intro: POR DEFINIR si van en el mismo Place que el cine o
+en Places separados. No crear nada de esto hasta que su fase sea la actual.
+
+10. REGLAS TECNICAS
 -----------------------------------------------------
 - La logica importante va en el servidor; el cliente solo maneja
   interfaz e input.
@@ -87,12 +141,14 @@ Crear solo lo que haga falta en cada fase.
 - Codigo comentado y con nombres claros.
 - No borrar ni modificar lo que ya exista sin avisar.
 
-9. VALORES CONFIGURABLES (nombres sugeridos)
+11. VALORES CONFIGURABLES (nombres sugeridos)
 -----------------------------------------------------
 - DuracionJornadaSegundos (inicial 600)
-- NumeroDeSalas (inicial 2)
+- NumeroDeSalas (actual 6)
 - BasuraPorSala
 - PuntosPorSalaLimpia
 - CooldownSustoMin / CooldownSustoMax
 - ProbabilidadBaseSusto y cuanto sube por hora de la noche
 - ProbabilidadDeEvento y duracion de cada evento
+- NombreAgencia, NombreEmpleador, NombreVendedora
+- MaxJugadores (inicial 4)
