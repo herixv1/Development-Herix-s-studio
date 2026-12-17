@@ -82,8 +82,9 @@ Dentro del trabajo todo se maneja por tareas. En el cine:
   ambiente normal.
 - Noche: cine casi vacio, luz tenue, aumentan los sustos.
 - Reloj visible en el HUD.
-- La duracion de la jornada es un valor configurable (inicial: ~10
-  minutos reales).
+- El turno recorre de 15:00 a 23:00 en 24 minutos reales configurables.
+- La cartelera muestra dos funciones por sala. Cada función reserva hasta
+  35 segundos para arrancar y 40 segundos de proyección antes del siguiente aviso.
 
 7. EVENTOS ALEATORIOS
 -----------------------------------------------------
@@ -143,7 +144,7 @@ en Places separados. No crear nada de esto hasta que su fase sea la actual.
 
 11. VALORES CONFIGURABLES (nombres sugeridos)
 -----------------------------------------------------
-- DuracionJornadaSegundos (inicial 600)
+- DuracionJornadaSegundos (actual 1440)
 - NumeroDeSalas (actual 8)
 - BasuraPorSala
 - PuntosPorSalaLimpia
