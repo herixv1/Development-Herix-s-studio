@@ -43,7 +43,7 @@ FASE 2 - Ciclo noche y funciones
           que salgan y dejan basura.
 [~] F2-05 Al terminar una función la sala queda marcada como "por limpiar".
 [X] F2-06 Arrancar la función: el Gerente avisa por radio en qué sala va a
-          empezar una función y da 25 segundos para ir a iniciarla en su
+          empezar una función y da 35 segundos para ir a iniciarla en su
           cabina de proyección.
 CRITERIO DE TERMINADO: veo pasar la tarde a la noche, el público entra y
 sale, y las salas se ensucian solas después de cada función.
@@ -178,3 +178,4 @@ Formato: FECHA - Fase X - qué se hizo - qué falta - errores conocidos
 2026-12-16 - Fase 2 (F2-03 corrección de cartelera Possession y mensajes de funciones) - Quitado el estado "SIN FUNCIÓN / MANTENIMIENTO" de la tarjeta fija de Sala 7; reemplazado por POSSESSION, EN ROTACIÓN y CLASIFICACIÓN B15. Actualizado HUDController para mostrar EN ROTACIÓN en las películas, AVISO POR RADIO en el horario general y LLAMADOS DEL GERENTE POR RADIO en los encabezados; corregido también el pie del poster de Sala 7. Verificado que no queden los textos antiguos en interfaces de Workspace y guardado el Place en Roblox Cloud - Pendiente prueba en Play y sincronizar src/ con Script Sync antes de marcar [X] - Ninguno
 2026-12-17 - Fase 2 (F2-03 horarios de cartelera por turno) - El servidor sortea una función por sala al iniciar la partida y replica sus horas del reloj del cine. Taquilla muestra las horas del mismo horario que activa los avisos de radio, con ventanas de arranque separadas. Verificado en Studio Play con dos sorteos y confirmado que el primer aviso de la segunda partida coincidió con el reloj y la cartelera (3:20 PM). Place guardado en Roblox Cloud, versión 104. Pendiente prueba de un turno completo y Script Sync.
 2026-12-17 - Fase 2 (F2-04 público y cartelera) - NpcService reserva antes de comprar según los horarios pendientes de ProjectionService, incluye Sala 7 y funciones nocturnas y espera hasta el inicio o cancelación. Config conserva 14 clientes por función y usa caminata R15 507777826. Salas llenas reservadas para eventos de Fase 4. Play v105: dos espectadores sentados en Sala 7 y caminata activa, sin errores en Output. Pendiente turno completo, cancelación nocturna, revisión de Heri y Script Sync.
+2026-12-17 - F2-04/F2-06 y ajustes F1-01/F1-04 - CaminataPublico reproduce el ciclo R15 completo. Plazo de arranque de 35 s y limpieza configurada en 45 s. Números 3D ampliados 25 % en PB y colocados junto a las ocho salidas del segundo piso. Play confirmó ciclo, aviso de 35 s y señal de Sala 2. Output sin errores. Roblox v106. Pendiente Script Sync y revisión de Heri.
