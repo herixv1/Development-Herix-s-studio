@@ -25,25 +25,25 @@ FASE 1 - Cine base y limpieza
 [X] F1-03 Basura generada en las salas (vasos, palomitas, papeles) sobre y
           junto a las butacas.
 [X] F1-04 Mecánica de limpiar la basura, con barra de progreso por sala.(tiempo limite de limpieza por sala)
-[X] F1-05 tarea por sala limpia.
-[X] F1-06 HUD básico: puntos y progreso de limpieza de la sala actual.
+[~] F1-05 Cuadernillo con la tarea actual del turno y cheque al finalizar.
+[~] F1-06 HUD con cuadernillo y progreso de limpieza solo en salas sucias.
 [X] F1-07 ModuleScript Config con los valores ajustables.
-[X] F1-08 Fin de turno: con las tareas completas, regresar la radio y volver por el casillero al main lobby.
+[~] F1-08 Fin de turno: devolver el radio, recibir el cheque y usar el casillero para ir a la oficina del señor T.
 CRITERIO DE TERMINADO: puedo tomar el turno, limpiar las salas viendo subir
 mis puntos, checar salida y ver mi paga, sin errores en Output.
 
 -----------------------------------------------------
 FASE 2 - Ciclo noche y funciones
 -----------------------------------------------------
-[~] F2-01 Reloj del día (jornada configurable, ~10 min) visible en el HUD.
+[~] F2-01 Reloj del día (jornada configurable, 16 min) visible en el HUD.
 [~] F2-02 Iluminación: cálida de tarde, tenue de noche.
-[~] F2-03 Funciones programadas por sala con horarios.
+[~] F2-03 Dos funciones por sala activa en cada turno, con horarios aleatorios visibles en la cartelera y sin solaparse.
 [~] F2-04 NPCs de público simples: llegan (las entradas PB se abren solas),
           se sientan, al terminar la función se abren las salidas altas para
           que salgan y dejan basura.
 [~] F2-05 Al terminar una función la sala queda marcada como "por limpiar".
 [X] F2-06 Arrancar la función: el Gerente avisa por radio en qué sala va a
-          empezar una función y da 25 segundos para ir a iniciarla en su
+          empezar una función y da 35 segundos para ir a iniciarla en su
           cabina de proyección.
 CRITERIO DE TERMINADO: veo pasar la tarde a la noche, el público entra y
 sale, y las salas se ensucian solas después de cada función.
@@ -99,7 +99,7 @@ partida funciona sin errores.
 FASE 7 - Lobby, oficina y paga
 -----------------------------------------------------
 [ ] F7-01 Lobby blanco con muchas puertas; solo la del cine activa.
-[ ] F7-02 Oficina del señor T: cobrar la paga al volver del turno.
+[~] F7-02 Oficina provisional del señor T: cobrar el cheque al volver del turno. Falta integrarla con el lobby y el saldo persistente.
 [ ] F7-03 Puesto de Yin-joo con su diálogo.
 [ ] F7-04 Compra de suministros (artículos y precios POR DEFINIR).
 [ ] F7-05 Sublobby del cine: elegir número de jugadores y dificultad.
@@ -171,3 +171,19 @@ Formato: FECHA - Fase X - qué se hizo - qué falta - errores conocidos
 2026-12-16 - Fase 2 (F2-06 llamado del Gerente para arrancar funcion en 20s) - Agregada mecanica de arrancar funcion: en ReplicatedStorage.Config se anadieron TiempoLimiteArrancarFuncionSegundos=20, EsperaPrimerLlamadoFuncionSegundos=25, IntervaloEntreLlamadosFuncionMin/Max=55..85, PuntosPorArrancarFuncion=50 y mensajes del Gerente; agregado CleaningService.EstaTurnoIniciado(); implementado en ProjectionService.IniciarLlamadosDeFuncion el ciclo que elige una sala disponible (excluyendo Sala7), envia aviso por RadioService y conteo regresivo de 20s por Remotes.EstadoFuncion, marca el proyector en ambar ("Arrancar funcion"), premia con +50 puntos al dar Play a tiempo o avisa por radio si se agota; actualizado Main y HUDController (capsula AvisoFuncion debajo de PanelProgreso sin encimarse). Verificado en Playtest (EstadoFuncion creado, Client HUD.AvisoFuncion activo, 0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 84) - Faltan F2-03, F2-04 y F2-05 por completar y prueba de Heri antes de marcar [X] - Ninguno
 
 2026-12-16 - Fase 2 (F2-03 cartelera, posters tematicos y taquilla animada 15:00-23:00) - Actualizados Config.PeliculasFicticias y pantallas de Sala1..Sala8 con las 6 peliculas nuevas y horarios entre 3:00 PM y 11:00 PM: Revengers: Normal Day (Sala 1 y Sala 8 3D, 15:15/18:00/20:45 y 16:30/19:30/22:30), Sand: Part Three (Sala 2, 15:30/18:30/21:30), ROOMS (Sala 3, 16:00/19:00/22:00), Aracno-Man: All Day (Sala 4, 15:00/17:45/20:30), The Voyage (Sala 5, 16:15/19:15/22:15) y Gorija raiz cuadrada de 1 / Gorija √1 (Sala 6, 15:45/18:45/21:45), manteniendo Sala 7 sin funcion por mantenimiento. Redisenados los 73 posters en EntradasSalas, PostersEntrada, PostersPasillos, Entrada y Dulceria con arte geometrico tematico por pelicula; actualizadas PantallaCartelera_1..4 en Taquilla y agregada animacion realista en HUDController (carrusel deslizante cada 4.5s en PantallaCartelera_4 compatible con StreamingEnabled via WaitForChild, pulso luminoso en encabezados de PantallaCartelera_1..3 y sincronizacion en vivo de RelojDigitalTaquilla con EstadoReloj). Verificado en Playtest (rotacion de PantallaCartelera_4, pulso de encabezados, reloj 15:00 y 0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 87) - Pendiente prueba de Heri y resto de Fase 2 (F2-03..F2-05) antes de marcar [X] - Ninguno
+
+2026-12-16 - Fase 2 (F2-03 programacion aleatoria de funciones por turno) - ProjectionService espera 25s desde que inicia el turno y programa llamadas a funciones en orden aleatorio por salas activas, sin repetir una sala hasta recorrer el ciclo; excluye Sala7; mantiene una sola llamada activa, habilita solo el prompt de su cabina y espera 55..85s configurables después de resolverla antes de programar la siguiente. Actualizada la cartelera para indicar que los avisos llegan por radio, sin horas fijas incompatibles con la jornada acelerada. Verificado en Playtest con valores temporales de prueba y restaurados luego a 25s/55..85s (7 salas únicas en el ciclo, un solo prompt activo a la vez, cuenta regresiva HUD); Place guardado en Roblox Cloud (version 99) - Pendiente sincronizar src/ con Script Sync y prueba/aprobacion de Heri antes de marcar [X] - Output mostró errores preexistentes de NpcService:463 (operación aritmética con nil) y permisos denegados para la animación rbxassetid://117754866637470, ajenos a F2-03
+
+2026-12-16 - Fase 2 (F2-03 Sala 7 y estreno ficticio Possession) - Actualizado Config.PeliculasFicticias.Sala7="Possession" y agregado Config.SalasSinFuncion={} para que la rotacion aleatoria incluya las ocho salas; ProjectionService ya no excluye salas solo por tener luces apagadas, por lo que Sala7 conserva su oscuridad permanente y puede proyectar. Actualizada la cartelera de Taquilla y rehecho el poster de Entrada_Sala7 con arte geometrico rojo/negro, titulo POSSESSION y lema "Una obsesion que no te suelta". Verificado visualmente en Studio Edit y restaurados los valores de programacion (25 s iniciales, 55..85 s entre avisos); Place guardado en Roblox Cloud. Pendiente Playtest de Heri para confirmar el ciclo completo y sincronizar src/ con Script Sync antes de marcar [X] - Ninguno
+2026-12-16 - Fase 2 (F2-03 corrección de cartelera Possession y mensajes de funciones) - Quitado el estado "SIN FUNCIÓN / MANTENIMIENTO" de la tarjeta fija de Sala 7; reemplazado por POSSESSION, EN ROTACIÓN y CLASIFICACIÓN B15. Actualizado HUDController para mostrar EN ROTACIÓN en las películas, AVISO POR RADIO en el horario general y LLAMADOS DEL GERENTE POR RADIO en los encabezados; corregido también el pie del poster de Sala 7. Verificado que no queden los textos antiguos en interfaces de Workspace y guardado el Place en Roblox Cloud - Pendiente prueba en Play y sincronizar src/ con Script Sync antes de marcar [X] - Ninguno
+2026-12-17 - Fase 2 (F2-03 horarios de cartelera por turno) - El servidor sortea una función por sala al iniciar la partida y replica sus horas del reloj del cine. Taquilla muestra las horas del mismo horario que activa los avisos de radio, con ventanas de arranque separadas. Verificado en Studio Play con dos sorteos y confirmado que el primer aviso de la segunda partida coincidió con el reloj y la cartelera (3:20 PM). Place guardado en Roblox Cloud, versión 104. Pendiente prueba de un turno completo y Script Sync.
+2026-12-17 - Fase 2 (F2-04 público y cartelera) - NpcService reserva antes de comprar según los horarios pendientes de ProjectionService, incluye Sala 7 y funciones nocturnas y espera hasta el inicio o cancelación. Config conserva 14 clientes por función y usa caminata R15 507777826. Salas llenas reservadas para eventos de Fase 4. Play v105: dos espectadores sentados en Sala 7 y caminata activa, sin errores en Output. Pendiente turno completo, cancelación nocturna, revisión de Heri y Script Sync.
+2026-12-17 - F2-04/F2-06 y ajustes F1-01/F1-04 - CaminataPublico reproduce el ciclo R15 completo. Plazo de arranque de 35 s y limpieza configurada en 45 s. Números 3D ampliados 25 % en PB y colocados junto a las ocho salidas del segundo piso. Play confirmó ciclo, aviso de 35 s y señal de Sala 2. Output sin errores. Roblox v106. Pendiente Script Sync y revisión de Heri.
+2026-12-17 - F1-01 señalización de pasillos PB - Letreros suspendidos SALAS 1-4 y SALAS 5-8. Verificados ambos desde el vestíbulo en Play sin errores en Output. Roblox v107.
+2026-12-17 - F2-05 en revisión - Las ocho salas comienzan limpias. ProjectionService acumula asistencia de NpcService y al finalizar genera dos residuos por espectador hasta 18. CleaningService marca PorLimpiar, actualiza el HUD y permite cobrar al cierre con todas limpias. Play v108 comprobó cero residuos iniciales, dos espectadores en Sala 6, cuatro residuos al apagar y HUD 7/8. Pendiente verificar cobro y reproducir los cuadros intermitentes reportados en Sala 3. Pendiente Script Sync.
+2026-12-17 - F2-05 en revisión - Actualizados los mensajes del gerente en Config para explicar el inicio con salas limpias, los avisos de función, la salida del público, el plazo de limpieza y la devolución del radio al cierre para cobrar. Play confirmó las cinco instrucciones de bienvenida y el primer aviso de 35 s. Place guardado en Roblox Cloud, versión 109. Pendiente Script Sync.
+2026-12-17 - F1-05/F1-06/F1-08 y F7-02 en revisión - Cuadernillo con la tarea actual, HUD de limpieza solo para salas sucias y cheque al devolver el radio. El casillero lleva a la oficina provisional del señor T y el cobro único abona al saldo de la sesión. Proyectores con el texto Iniciar proyección. Play confirmó retiro del panel en sala limpia, transición de tareas al iniciar y detener la proyección y cobro único con una jornada corta. Restaurada la jornada normal y guardado el Place en Roblox Cloud v111. Pendientes Script Sync y saldo persistente.
+2026-12-17 - F1-01 - Corregidos los textos de 56 avisos de entrada, salida, cabina y proyector para mostrar su sala real. Verificado en Play en las ocho salas. Roblox Cloud v112.
+2026-12-17 - F2-03 y F2-04 en revisión - Dos rondas aleatorias publican 16 pases, dos por sala. El turno de 15:00 a 23:00 dura 24 minutos reales para que quepan avisos de hasta 35 s y proyecciones de 40 s con apagado automático. El público reserva un pase concreto y sigue entrando para las últimas funciones. Play verificó 16 horarios y una separación mínima de 78 s. Con el reloj adelantado, ambos pases nocturnos recibieron público y se apagaron sin solaparse. La última tuvo ocho espectadores sentados y generó 16 residuos. Se retiró el ajuste de prueba antes de guardar Roblox Cloud v117. Pendiente Script Sync.
+
+2026-12-17 - F2-03 y F2-04 en revisión - Turno de 16 min, aviso de 35 s y película de 18 s. En 100 carteleras se verificaron dos pases por sala y al menos 56 s entre avisos. Las ocho salas admiten reservas para el último pase en la prueba aislada.
