@@ -48,12 +48,12 @@ Personajes:
 4. TONO DE TERROR
 -----------------------------------------------------
 - Ambiental. NO hay entidad que persiga al jugador. Nada grafico ni gore.
-- Sala 4 permanece siempre con las luces apagadas y es la sala donde
+- Sala 7 permanece siempre con las luces apagadas y es la sala donde
   aparecera la entidad en la Fase 3 (comportamiento exacto por definir
   con Heri al llegar a Fase 3).
 - Es un survival: hay que sobrevivir el turno. Como se pierde: POR DEFINIR.
 - Personajes del cine: el de los ojos (POR DEFINIR su comportamiento y si
-  es la entidad de Sala 4) y el cinefilo, que hace preguntas de cine
+  es la entidad de Sala 7) y el cinefilo, que hace preguntas de cine
   (preguntas y penalizacion POR DEFINIR).
 - Sustos sueltos: luces que parpadean, ruidos lejanos, sombras al fondo
   de la sala, butacas que se bajan solas, puertas que se cierran,
@@ -144,7 +144,7 @@ en Places separados. No crear nada de esto hasta que su fase sea la actual.
 11. VALORES CONFIGURABLES (nombres sugeridos)
 -----------------------------------------------------
 - DuracionJornadaSegundos (inicial 600)
-- NumeroDeSalas (actual 6)
+- NumeroDeSalas (actual 8)
 - BasuraPorSala
 - PuntosPorSalaLimpia
 - CooldownSustoMin / CooldownSustoMax
