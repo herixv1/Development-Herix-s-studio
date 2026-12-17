@@ -2,7 +2,7 @@
 FASES DEL PROYECTO - "Turno de Noche" (nombre provisional)
 =====================================================
 
-FASE ACTUAL: 1
+FASE ACTUAL: 2
 
 ESTADOS
   [ ] PENDIENTE
@@ -19,29 +19,32 @@ REGLAS
 -----------------------------------------------------
 FASE 1 - Cine base y limpieza
 -----------------------------------------------------
-[~] F1-01 Mapa base: Entrada con taquilla y dulcería, pasillos y 7 salas con
+[X] F1-01 Mapa base: Entrada con taquilla y dulcería, pasillos y 8 salas con
           butacas (Parts simples, ordenadas en Workspace/Cine).
-[~] F1-02 Punto de aparición del jugador (el jugador es el limpiador).
-[~] F1-03 Basura generada en las salas (vasos, palomitas, papeles) sobre y
+[X] F1-02 Punto de aparición del jugador (el jugador es el limpiador).
+[X] F1-03 Basura generada en las salas (vasos, palomitas, papeles) sobre y
           junto a las butacas.
-[~] F1-04 Mecánica de limpiar la basura, con barra de progreso por sala.(tiempo limite de limpieza por sala)
-[~] F1-05 tarea por sala limpia.
-[~] F1-06 HUD básico: puntos y progreso de limpieza de la sala actual.
-[~] F1-07 ModuleScript Config con los valores ajustables.
-[ ] F1-08 Fin de turno: con las tareas completas, regresar la radio y volver por el casillero al main lobby.
+[X] F1-04 Mecánica de limpiar la basura, con barra de progreso por sala.(tiempo limite de limpieza por sala)
+[X] F1-05 tarea por sala limpia.
+[X] F1-06 HUD básico: puntos y progreso de limpieza de la sala actual.
+[X] F1-07 ModuleScript Config con los valores ajustables.
+[X] F1-08 Fin de turno: con las tareas completas, regresar la radio y volver por el casillero al main lobby.
 CRITERIO DE TERMINADO: puedo tomar el turno, limpiar las salas viendo subir
 mis puntos, checar salida y ver mi paga, sin errores en Output.
 
 -----------------------------------------------------
 FASE 2 - Ciclo noche y funciones
 -----------------------------------------------------
-[ ] F2-01 Reloj del día (jornada configurable, ~10 min) visible en el HUD.
-[ ] F2-02 Iluminación: cálida de tarde, tenue de noche.
-[ ] F2-03 Funciones programadas por sala con horarios.
-[ ] F2-04 NPCs de público simples: llegan (las entradas PB se abren solas),
+[~] F2-01 Reloj del día (jornada configurable, ~10 min) visible en el HUD.
+[~] F2-02 Iluminación: cálida de tarde, tenue de noche.
+[~] F2-03 Funciones programadas por sala con horarios.
+[~] F2-04 NPCs de público simples: llegan (las entradas PB se abren solas),
           se sientan, al terminar la función se abren las salidas altas para
           que salgan y dejan basura.
-[ ] F2-05 Al terminar una función la sala queda marcada como "por limpiar".
+[~] F2-05 Al terminar una función la sala queda marcada como "por limpiar".
+[~] F2-06 Arrancar la función: el Gerente avisa por radio en qué sala va a
+          empezar una función y da 20 segundos para ir a iniciarla en su
+          cabina de proyección.
 CRITERIO DE TERMINADO: veo pasar la tarde a la noche, el público entra y
 sale, y las salas se ensucian solas después de cada función.
 
@@ -161,3 +164,6 @@ Formato: FECHA - Fase X - qué se hizo - qué falta - errores conocidos
 2026-12-16 - Fase 1 (F1-01 division de Sala 6 en Sala 6 y Sala 8 identicas a Sala 5 y Sala 7) - Dividida el ala Sureste en dos salas gemelas de 76.5x65.0 studs (9x12 = 108 butacas c/u, pantallas 52x18 espalda con espalda): Sala6 (X=[95.5..172.0], Z=[9.5..74.5]) con Cabina_Sala6 elevada en 2P sobre el extremo Este de Banos (X=[84.0..95.5], Z=[9.5..50.5], Y=[16..31], recortando muros superiores de Banos para evitar solapes y librando EscaleraEste) y Sala8 (X=[172.0..248.5], Z=[9.5..74.5], luces encendidas; Sala7 sigue siendo la unica sala a oscuras) con Cabina_Sala8 al Este (X=[248.5..260.5]). Extendidos Pasillos PB/2P hasta X=260.5 (con pared norte exterior East, luces 230 y umbrales 2P de Sala6/Cab6/Sala8/Cab8) y TechoGeneral; desplazados +50 X ParqueDeJuegos, EdificioEste_1 y TunelEste, retirado el estacionamiento Este y flora en el ala nueva, y limpiado Terrain sobre Y=0 y Grass/LeafyGrass. Actualizadas EntradasSalas (Entrada_Sala6 reubicada en X=166.5 y nueva Entrada_Sala8 en X=177.5 con numero 3D "8" y poster "Eco Subterraneo"), cartelera de Taquilla ("SALA 8"), ReplicatedStorage.Config (NumeroDeSalas=8, PeliculasFicticias/NombresSalas y textos del Gerente/Escoba) y StarterGui.HUD ("Salas limpias: 0 / 8"). Verificado con auditoria AABB (0 solapes >0.03), auditoria de etiquetas (736/736 correctas en Sala1..Sala8, 0 errores PisoY), Playtest completo (80 basuras con 0 debajo del piso, 8/8 proyectores, Sala7 oscura y Sala6/8 encendidas, HUD 0/8, 0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 71) - Pendiente prueba y aprobacion de Heri (y sincronizar src/ con Script Sync) antes de marcar [X] - Ninguno
 2026-12-16 - Fase 1 (F1-01 techo completo en banos, escalera oeste libre, esquinas selladas y butacas A1-I12) - Extendido Banos.TechoPB_Banos a todo el ancho X=[51.5..94.5] en Y=[15.50..16.00] al ras debajo de Cabina_Sala6 (recortando muros interiores de Banos a Y=15.50, agregando ParedNorte_Trim_BajoUmbral y bajando las 6 luces de BanosHombres/BanosMujeres a Y=15.32/15.44); eliminada Entrada.ParedOesteSur que bloqueaba el acceso inferior de EscaleraOeste junto a Taquilla; selladas las esquinas abiertas en Banos NW 2P (ParedEsq_NW_Sup, ParedEsq_NW_Sello y PilarNorte_E), Sala4 NE 2P (ParedEsq_NE_Sup y PilarNorte_O), Sala4 SE (ParedEsq_SE junto a EscaleraOeste) y Sala2 SE 2P (ParedEsq_SE_Sup); y actualizadas las 736 butacas de Sala1..Sala8 al formato de letra+numero (A1, A2, ..., B1, B2, ..., I12). Verificado con auditoria de esquinas/solapes en Edit (0 solapes con Cabina_Sala6 ni entre piezas nuevas, 736/736 etiquetas correctas) y Place guardado en Roblox Cloud (version 73) - Pendiente prueba y aprobacion de Heri (y sincronizar src/ con Script Sync) antes de marcar [X] - Ninguno
 2026-12-16 - Fase 1 (F1-01 puertas dobles negras en las 8 salas de proyeccion) - Agregadas puertas dobles negras interactivas (Puerta_Cabina_Sala1..8_Izq/Der) con marco metalico oscuro y SobrepuertaCabina en el vano 2P de las 8 cabinas de Workspace.Cine.SalasDeProyeccion, escaladas limpiamente al vano de 6.0 studs con hojas negro mate, mirilla, herrajes gris oscuro, IndicadorSeguro y apertura hacia el pasillo 2P integradas a DoorService (TipoPuerta="Cabina", GrupoPuerta="Cabina_Sala1..8", AutoAbrir=false, sin SalaId). Verificado con auditoria AABB en Edit (0 solapes cruzados >0.02 en las 8 cabinas), Playtest en Studio (16/16 prompts activos, indicadores en rojo de DoorService, giro exterior verificado hacia el pasillo Z=+-9.11 y 0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 74) - Pendiente prueba y aprobacion de Heri (y sincronizar src/ con Script Sync) antes de marcar [X] - Ninguno
+2026-12-16 - Fase 1 (F1-01/F2-01 soporte de escobas junto a salida Service, banqueta frontal amplia, arboles/estacionamiento ordenados y noche oscura) - Reubicado RackEscobasYTrapeadores (rotado 90 deg) en ParedDivisoria_Izq de Service (X=[29..40], Z=[-31.88..-30.50]) justo al lado de PuertaService (recorriendo Botiquin y Extintor a X=23 y 26.5 sin solapes). Ampliadas BanquetaNorte_1/2/3 a 17.4 studs (Z=[78.5..95.9]) desplazando +10 Z la avenida, guarniciones, cruces, farolas, parada de autobus, botes, tuneles, edificios sur y flora sur (compatible automaticamente con UrbanLifeService); retirados Arbol_1 y Arbol_5 del asfalto del estacionamiento Oeste y ordenados 7 arboles frontales en fila simetrica sobre Z=91.2 (Y=4.00); reorganizado Estacionamientos Oeste en 9 cajones (6 Oeste + 3 Este con 6 autos) dejando libre el acceso vehicular desde AccesoEstOeste (X=[-114..-92]). Actualizados ReplicatedStorage.Config (IluminacionTarde, IluminacionNoche con Brightness=0.14 y ExposureCompensation=-0.80, HoraInicioAnochecer=17.5, HoraNocheCompleta=20.0) y ServerScriptService.Services.GameLoop para actualizar ClockTime e interpolar Lighting y Atmosphere hasta noche oscura. Verificado con auditoria OBB/AABB (0 solapes en Service ni Exterior), Playtest en Studio (TomarEscobaPrompt en 31.5, 6.8, -31.38; ClockTime avanzando y 0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 78) - Pendiente prueba y aprobacion de Heri (y sincronizar src/ con Script Sync) antes de marcar [X] - Ninguno
+2026-12-16 - Fase 1 (F1-04 tiempo limite de limpieza por sala de 45s y escalada por radio) - Agregados en ReplicatedStorage.Config los parametros TiempoLimiteLimpiezaSalaSegundos=45, IncrementoProbabilidadOjosPorTiempoAgotado=0.15, IncrementoAgresividadOjosDificil=0.25 y MensajeRadioTiempoAgotadoSala; implementado temporizador por sala en CleaningService (arranca al entrar con turno activo y se detiene al limpiar la sala) que al agotarse envia un regano de El Gerente por RadioService (conectado en Main) e incrementa los modificadores de amenaza para el de los ojos (expuestos via ObtenerModificadoresOjos para Fase 3); actualizado StarterGui.HUD.PanelProgreso (368x60) y HUDController para mostrar cuenta regresiva en vivo ("Sala X • 0:45" en dorado, ambar <=15s, rojo <=10s y "¡TIEMPO!" al agotarse). Verificado en Playtest (Config 45s, ObtenerModificadoresOjos y PanelProgreso activos, 0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 82) - Falta F1-08 (devolver radio y salir por el casillero) y prueba final de Heri antes de marcar [X] - Ninguno
+2026-12-16 - Fase 1 (F1-08 devolucion de radio y retorno por casillero al Main Lobby) - Completado el cierre de turno en F1-08: al limpiar las 8 salas y volver a la mesa central de Service, RadioService entrega la paga final por radio, retira la Tool RadioEmpleado, devuelve el radio fisicamente al cargador (LED ambar) y llama a LockerSpawnService.HabilitarSalidaAlLobby; LockerSpawnService activa el prompt "Volver al Main Lobby" en la puerta del casillero asignado, abre el portal blanco brillante, anima la entrada del avatar hacia el interior y ejecuta TeleportService cuando Config.MainLobbyPlaceId > 0 (en Studio con PlaceId=0, HUDController muestra en TransicionCasillero la pantalla blanca de resumen con la paga ganada y boton "Continuar en el cine"). Actualizados Config, Main, RadioService, LockerSpawnService y HUDController, marcado F1-08 en [~] y verificado en Playtest (0 errores/warnings en Output) y Place guardado en Roblox Cloud (version 83) - Todas las tareas F1-01..F1-08 estan en [~]; pendiente prueba integral de Heri, sincronizar src/ con Script Sync y aprobar [X] antes de pasar a Fase 2 - Ninguno
